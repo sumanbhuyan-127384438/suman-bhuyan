@@ -1,0 +1,429 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Suman Bhuyan | Mechanical Engineering Portfolio</title>
+<meta name="description" content="Suman Bhuyan, B.Tech Mechanical Engineering student at NIST University. Thermal systems, CAD/CAE, and controls projects.">
+<meta name="theme-color" content="#14213d">
+<style>
+  :root {
+    --bg: #f7f5f0;
+    --surface: #ffffff;
+    --ink: #1b1f2a;
+    --muted: #5b6272;
+    --line: #e3e0d8;
+    --navy: #14213d;
+    --accent: #e0662b;
+    --accent-soft: #fdeee6;
+    --chip: #eceef3;
+    --radius: 14px;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html { scroll-behavior: smooth; scroll-padding-top: 80px; }
+  body { font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; background: var(--bg); color: var(--ink); line-height: 1.6; }
+  a { color: var(--accent); text-decoration: none; }
+  a:hover { text-decoration: underline; }
+  .wrap { max-width: 1080px; margin: 0 auto; padding: 0 24px; }
+  .skip { position: absolute; left: -999px; }
+  .skip:focus { left: 12px; top: 12px; background: #fff; padding: 8px 12px; z-index: 20; }
+
+  /* Navigation */
+  header.site { position: sticky; top: 0; z-index: 10; background: rgba(247,245,240,0.92); backdrop-filter: blur(8px); border-bottom: 1px solid var(--line); }
+  header.site .wrap { display: flex; align-items: center; justify-content: space-between; height: 64px; }
+  .brand { font-weight: 700; color: var(--navy); font-size: 1.05rem; }
+  nav ul { list-style: none; display: flex; gap: 22px; flex-wrap: wrap; }
+  nav a { color: var(--ink); font-size: 0.94rem; }
+  nav a:hover { color: var(--accent); text-decoration: none; }
+
+  /* Hero */
+  .hero { padding: 80px 0 64px; display: grid; grid-template-columns: 1.4fr 1fr; gap: 48px; align-items: center; }
+  .eyebrow { display: inline-block; font-size: 0.82rem; letter-spacing: 0.08em; text-transform: uppercase; color: var(--accent); font-weight: 600; margin-bottom: 14px; }
+  h1 { font-size: clamp(2.6rem, 6vw, 4rem); color: var(--navy); line-height: 1.05; letter-spacing: -0.02em; margin-bottom: 18px; }
+  .lead { font-size: 1.1rem; color: var(--ink); max-width: 56ch; margin-bottom: 14px; }
+  .focus { color: var(--muted); max-width: 56ch; margin-bottom: 30px; }
+  .facts { display: flex; flex-wrap: wrap; gap: 10px 18px; margin-bottom: 28px; font-size: 0.92rem; color: var(--navy); font-weight: 600; }
+  .facts span { padding-left: 14px; border-left: 3px solid var(--accent); }
+  .btns { display: flex; gap: 12px; flex-wrap: wrap; }
+  .btn { display: inline-block; padding: 11px 20px; border-radius: 999px; border: 1.5px solid var(--navy); color: var(--navy); font-weight: 600; font-size: 0.95rem; }
+  .btn.solid { background: var(--navy); color: #fff; }
+  .btn:hover { text-decoration: none; opacity: 0.88; }
+  .photo { width: 100%; aspect-ratio: 4 / 5; border-radius: 22px; overflow: hidden; position: relative; background: repeating-linear-gradient(45deg, #eceef3 0 12px, #e3e6ec 12px 24px); display: grid; place-items: center; box-shadow: 0 18px 40px rgba(20,33,61,0.14); }
+  .photo img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+  .photo span { font-size: 0.8rem; color: var(--muted); font-family: ui-monospace, Menlo, monospace; }
+
+  /* Sections */
+  section { padding: 64px 0; border-top: 1px solid var(--line); }
+  h2 { font-size: 1.7rem; color: var(--navy); margin-bottom: 8px; }
+  .sub { color: var(--muted); margin-bottom: 32px; }
+  h3 { font-size: 1.15rem; color: var(--navy); }
+  .about p { max-width: 70ch; margin-bottom: 14px; }
+  .tags { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 20px; }
+  .tag { background: var(--accent-soft); color: var(--accent); border-radius: 999px; padding: 5px 13px; font-size: 0.85rem; font-weight: 600; }
+  .list { list-style: none; display: grid; gap: 14px; }
+  .list li { background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius); padding: 20px 22px; }
+  .list li strong { color: var(--navy); }
+  .list li .meta { display: block; margin-top: 4px; }
+  .empty { border: 1.5px dashed #c9cdd6; border-radius: var(--radius); padding: 18px 22px; color: var(--muted); font-size: 0.92rem; font-style: italic; background: transparent; }
+
+  /* Projects */
+  .projects { display: grid; grid-template-columns: repeat(auto-fit, minmax(320px, 1fr)); gap: 22px; }
+  .card { background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius); padding: 22px 22px 24px; display: flex; flex-direction: column; gap: 12px; transition: transform .2s ease, box-shadow .2s ease; }
+  .card:hover { transform: translateY(-3px); box-shadow: 0 12px 28px rgba(20,33,61,0.08); }
+  .card-img { position: relative; aspect-ratio: 16 / 10; border-radius: 10px; overflow: hidden; background: repeating-linear-gradient(45deg, var(--chip) 0 10px, #e3e6ec 10px 20px); display: grid; place-items: center; }
+  .card-img img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+  .card-img span { font-size: 0.75rem; color: var(--muted); font-family: ui-monospace, Menlo, monospace; }
+  .card .cat { font-size: 0.78rem; text-transform: uppercase; letter-spacing: .07em; color: var(--accent); font-weight: 700; }
+  .card ul { padding-left: 18px; color: var(--muted); font-size: 0.95rem; }
+  .card ul li { margin-bottom: 6px; }
+  .stack { display: flex; flex-wrap: wrap; gap: 6px; margin-top: auto; }
+  .stack span { font-size: 0.78rem; background: var(--chip); color: var(--navy); padding: 3px 10px; border-radius: 6px; }
+
+  /* Skills */
+  .skill-groups { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 22px; }
+  .skill-group { background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius); padding: 22px; }
+  .chips { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 12px; }
+  .chips span { background: var(--chip); color: var(--ink); font-size: 0.88rem; padding: 5px 11px; border-radius: 8px; }
+
+  /* Education, languages */
+  .panel { background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius); padding: 24px; }
+  .meta { color: var(--muted); font-size: 0.92rem; }
+
+  /* Contact */
+  .contact-box { background: var(--navy); color: #fff; border-radius: 20px; padding: 40px; display: grid; grid-template-columns: 1.3fr 1fr; gap: 30px; align-items: center; }
+  .contact-box p { color: #c9d1e3; }
+  .contact-box ul { list-style: none; display: grid; gap: 10px; }
+  .contact-box a { color: #fff; }
+  .contact-box li span { color: #a9b4cc; display: inline-block; width: 80px; }
+
+  footer { border-top: 1px solid var(--line); padding: 28px 0; color: var(--muted); font-size: 0.9rem; }
+  footer .wrap { display: flex; justify-content: space-between; flex-wrap: wrap; gap: 10px; }
+
+  @media (max-width: 820px) {
+    .hero, .contact-box { grid-template-columns: 1fr; }
+    .hero { padding-top: 48px; }
+    .photo { max-width: 360px; }
+    .contact-box { padding: 28px; }
+  }
+  @media (max-width: 620px) {
+    nav ul { gap: 14px; }
+    header.site .wrap { height: auto; padding-top: 12px; padding-bottom: 12px; flex-direction: column; gap: 8px; }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    html { scroll-behavior: auto; }
+    .card { transition: none; }
+  }
+</style>
+</head>
+<body>
+
+<a class="skip" href="#main">Skip to content</a>
+
+<header class="site">
+  <div class="wrap">
+    <a class="brand" href="#top">Suman Bhuyan</a>
+    <nav aria-label="Main">
+      <ul>
+        <li><a href="#about">About</a></li>
+        <li><a href="#projects">Projects</a></li>
+        <li><a href="#skills">Skills</a></li>
+        <li><a href="#education">Education</a></li>
+        <li><a href="#certifications">Certifications</a></li>
+        <li><a href="#contact">Contact</a></li>
+      </ul>
+    </nav>
+  </div>
+</header>
+
+<main id="main">
+
+  <div class="wrap" id="top">
+    <div class="hero">
+      <div>
+        <span class="eyebrow">B.Tech Mechanical Engineering | NIST University, Berhampur</span>
+        <h1>Suman Bhuyan</h1>
+        <p class="lead">
+          Third-year Mechanical Engineering student who designs, simulates, and builds thermal, structural, and control systems.
+        </p>
+        <p class="focus">
+          Currently focused on battery thermal management for EVs: cold-plate design, conjugate heat transfer CFD,
+          and tolerance-aware manufacturing drawings.
+        </p>
+        <p class="focus">
+          My work spans three areas: thermal design (cold plates, CFD, cell temperature control), structural checks
+          (FEA for shock and vibration, test jig design), and embedded control (PID tuning, sensor telemetry).
+          I am SolidWorks certified from CTTC Bhubaneswar, where I also did an internship in SolidWorks and hand injection moulding.
+        </p>
+        <div class="facts">
+          <span>Bhubaneswar, Odisha</span>
+          <span>Full-time, 6+ months</span>
+          <span>CGPA 9.05 / 10.0</span>
+        </div>
+        <div class="btns">
+          <a class="btn solid" href="assets/cv/Suman_Bhuyan_CV.pdf">Download CV</a>
+          <a class="btn" href="mailto:sumanbhuyan008@gmail.com">Email</a>
+          <a class="btn" href="https://linkedin.com/in/suman-bhuyan-127384438" target="_blank" rel="noopener">LinkedIn</a>
+          <a class="btn" href="https://github.com/sumanbhuyan-127384438" target="_blank" rel="noopener">GitHub</a>
+        </div>
+      </div>
+      <div class="photo">
+        <img src="assets/img/profile.jpg" alt="Suman Bhuyan" onerror="this.remove()">
+        <span>assets/img/profile.jpg</span>
+      </div>
+    </div>
+  </div>
+
+  <section id="about">
+    <div class="wrap">
+      <h2>About me</h2>
+      <p class="sub">Who I am and what I am looking for</p>
+      <p>
+        I am a third-year Mechanical Engineering student at NIST University, Berhampur, with a CGPA of 9.05 out of 10.
+        I enjoy problems where heat, structure, and manufacturing affect each other. I model the design in SolidWorks,
+        check the physics in ANSYS, and test the result on a physical rig or jig.
+      </p>
+      <p>
+        Outside the lab, I am a member of the robotics club at my college, where I built a WiFi-controlled robot.
+        I also hold a Coursera data analysis certificate, and I speak English, Hindi, and Odia.
+      </p>
+      <p>
+        I am looking for a full-time role or internship in automotive, EV, aerospace, robotics, or manufacturing,
+        where I can contribute to CAD, DFM, testing, and prototyping from the start.
+      </p>
+      <p>
+        I document my work as I go. Each project comes with a bill of materials, a torque specification sheet, a mini-FMEA,
+        and GD&amp;T drawings, so that the next person can build, test, or continue it without asking me questions.
+      </p>
+      <p>
+        When something fails on the bench, I look for the root cause before I change the design. I use structured tools
+        such as 5-Why and fishbone analysis, and I check every change against a simulation or a measurement.
+      </p>
+      <p>
+        I am comfortable across the whole stack of a project. I use Python for analysis and simulation, C++ and Arduino for
+        embedded control, and SolidWorks and ANSYS for the mechanical design, so I can move between the screen and the hardware.
+      </p>
+    </div>
+  </section>
+
+  <section id="interests">
+    <div class="wrap">
+      <h2>Areas of interest</h2>
+      <p class="sub">Where I spend most of my time</p>
+      <div class="tags">
+        <span class="tag">Battery Thermal Management (BTMS)</span>
+        <span class="tag">Vehicle Packaging</span>
+        <span class="tag">Underbody Integration</span>
+        <span class="tag">Conjugate Heat Transfer (CFD)</span>
+        <span class="tag">Structural FEA</span>
+        <span class="tag">GD&amp;T and Tolerance Analysis</span>
+        <span class="tag">Test Jig and Fixture Design</span>
+      </div>
+    </div>
+  </section>
+
+  <section id="projects">
+    <div class="wrap">
+      <h2>Projects</h2>
+      <p class="sub">Selected engineering work, from simulation to hardware</p>
+      <div class="projects">
+
+        <article class="card">
+          <span class="cat">Thermal Management | Major Project</span>
+          <h3>Liquid-Cooled 21700 Li-ion Battery Module and Cold Plate</h3>
+          <ul>
+            <li>Modeled a 4S6P (24-cell) module with an extruded aluminum serpentine cold plate in SolidWorks.</li>
+            <li>Wrote a 1D Python script to size coolant flow across 1C to 3C discharge before running 3D CFD.</li>
+            <li>Conjugate heat transfer CFD in ANSYS Fluent cut peak cell temperature from 48.2°C to 34.6°C, keeping ΔT below 2.8°C.</li>
+            <li>Ran a 1D worst-case tolerance stack-up for TIM compression and made GD&amp;T drawings (0.1 mm flatness).</li>
+          </ul>
+          <div class="stack"><span>SolidWorks</span><span>ANSYS Fluent</span><span>Python</span><span>GD&amp;T</span></div>
+        </article>
+
+        <article class="card">
+          <span class="cat">Structural Design | Test Fixture</span>
+          <h3>HV Busbar Assembly and Cell-to-Busbar Compression Test Jig</h3>
+          <ul>
+            <li>Designed a C11000 copper busbar and a flame-retardant PA66-GF30 insulation carrier with HV creepage and clearance margins.</li>
+            <li>Designed a modular aluminum-extrusion jig with dowel-pin alignment, toggle clamps, and load-cell mounting for pull-out tests.</li>
+            <li>Static and modal FEA under 15G shock and 10 to 200 Hz vibration gave a factor of safety above 2.4 and raised the first natural frequency above 185 Hz.</li>
+            <li>Prepared a BOM, torque spec sheet, and mini-FMEA covering bolt relaxation and fretting corrosion.</li>
+          </ul>
+          <div class="stack"><span>ANSYS Mechanical</span><span>FEA</span><span>DFM / DFA</span><span>FMEA</span></div>
+        </article>
+
+        <article class="card">
+          <span class="cat">Heat Transfer | Safety Analysis</span>
+          <h3>Thermal Runaway Containment Rig and Propagation Analysis</h3>
+          <ul>
+            <li>Designed a steel containment chamber concept with ceramic standoffs, thermocouple ports, and a directed exhaust vent.</li>
+            <li>Built a 1D lumped-capacitance propagation model in Python to compare mica/ceramic fiber and aerogel barriers under a 300°C trigger.</li>
+            <li>Wrote a 5-Why and Fishbone root-cause template for thermocouple lag, contact resistance drift, and seal leakage.</li>
+          </ul>
+          <div class="stack"><span>Heat Transfer</span><span>Python</span><span>Root Cause Analysis</span><span>CAD</span></div>
+        </article>
+
+        <article class="card">
+          <span class="cat">Controls | Embedded Systems</span>
+          <h3>Closed-Loop PID Motion Control and Step-Response Logger</h3>
+          <ul>
+            <li>Built a PID controller on Arduino using IR arrays, motor drivers, and IMU/encoder feedback to reduce path drift.</li>
+            <li>Logged UART data and plotted step responses in Python to measure tracking error and tune gains systematically.</li>
+          </ul>
+          <div class="stack"><span>C++</span><span>Arduino</span><span>UART</span><span>Python</span></div>
+        </article>
+
+        <article class="card">
+          <span class="cat">Simulation Tool | Open Source</span>
+          <h3>Automotive Cooling System Thermal Analysis Tool</h3>
+          <ul>
+            <li>Built a modular Python simulation of engine coolant thermal loads across varying duty cycles, flagging overheating margins early.</li>
+            <li>Separated input parameters from the solver so parametric sweeps are standardized, and published reproducible plots on GitHub.</li>
+          </ul>
+          <div class="stack"><span>Python</span><span>NumPy</span><span>Matplotlib</span><span>Git</span></div>
+        </article>
+
+        <article class="card">
+          <span class="cat">Electromechanical | Prototype</span>
+          <h3>Electromechanical Mobile Prototype: CAD, Packaging and Bring-Up</h3>
+          <ul>
+            <li>Designed a modular mechanical chassis in SolidWorks, prioritizing fastener access, cable routing, and compact sub-assembly mounting before fabrication.</li>
+            <li>Integrated C++ motor firmware with a Python host command interface.</li>
+            <li>Diagnosed and resolved actuator response lag and serial communication drop-outs during bench testing.</li>
+          </ul>
+          <div class="stack"><span>SolidWorks</span><span>C++</span><span>ESP8266</span><span>Python</span></div>
+        </article>
+
+        <article class="card">
+          <span class="cat">IoT | Telemetry</span>
+          <h3>IoT Shop-Floor Environmental and Equipment Telemetry System</h3>
+          <ul>
+            <li>Built a wireless sensor prototype with Arduino and NodeMCU (ESP8266) using temperature, humidity, and motion sensors.</li>
+            <li>Streamed live telemetry over MQTT to trigger threshold alerts and show operating metrics on a dashboard for predictive maintenance.</li>
+          </ul>
+          <div class="stack"><span>Arduino</span><span>ESP8266</span><span>MQTT</span><span>Python</span></div>
+        </article>
+
+      </div>
+    </div>
+  </section>
+
+  <section id="skills">
+    <div class="wrap">
+      <h2>Technical skills</h2>
+      <p class="sub">Tools and methods I use</p>
+      <div class="skill-groups">
+        <div class="skill-group">
+          <h3>CAD, CAE and Manufacturing</h3>
+          <div class="chips">
+            <span>SolidWorks (Certified)</span><span>AutoCAD Mechanical</span><span>ANSYS Mechanical</span>
+            <span>ANSYS Fluent</span><span>DFM / DFA</span><span>GD&amp;T</span><span>Hand Injection Moulding</span>
+            <span>Rapid Prototyping</span><span>Technical Drawings</span>
+          </div>
+        </div>
+        <div class="skill-group">
+          <h3>Simulation, Controls and Analytics</h3>
+          <div class="chips">
+            <span>Python (NumPy, Pandas, SciPy, Matplotlib)</span><span>MATLAB</span><span>SQL</span>
+            <span>Closed-Loop PID</span><span>1D Thermal Modeling</span><span>UART Diagnostics</span>
+            <span>Statistical Process Analysis</span><span>Root-Cause Analysis</span>
+          </div>
+        </div>
+        <div class="skill-group">
+          <h3>Embedded, IoT and Tools</h3>
+          <div class="chips">
+            <span>C</span><span>C++</span><span>Arduino</span><span>ESP8266 (NodeMCU)</span>
+            <span>Sensor Integration</span><span>MQTT</span><span>ROS 2 / Gazebo (Basics)</span>
+            <span>FastAPI</span><span>Git and GitHub</span><span>MS Excel</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="education">
+    <div class="wrap">
+      <h2>Education</h2>
+      <p class="sub">Formal training</p>
+      <ul class="list">
+        <li>
+          <strong>B.Tech, Mechanical Engineering</strong>
+          <span class="meta">NIST University, Berhampur, Odisha</span>
+          <span class="meta">Expected 2028 | CGPA 9.05 / 10.0</span>
+        </li>
+        <li>
+          <strong>Intermediate, Science</strong>
+          <span class="meta">Kendriya Vidyalaya, Jhansi, Uttar Pradesh</span>
+          <span class="meta">2021 to 2023</span>
+        </li>
+      </ul>
+    </div>
+  </section>
+
+  <section id="languages">
+    <div class="wrap">
+      <h2>Languages</h2>
+      <p class="sub">Languages I speak and write</p>
+      <div class="panel">
+        <p>English, Hindi, Odia (fluent), German (basic)</p>
+      </div>
+    </div>
+  </section>
+
+  <section id="leadership">
+    <div class="wrap">
+      <h2>Leadership</h2>
+      <p class="sub">Roles in clubs and teams</p>
+      <ul class="list">
+        <li>
+          <strong>Member, Robotics Club</strong>
+          <span class="meta">NIST University. Built a WiFi-controlled robot with the club.</span>
+        </li>
+      </ul>
+    </div>
+  </section>
+
+  <section id="certifications">
+    <div class="wrap">
+      <h2>Certifications</h2>
+      <p class="sub">Credentials and certificates</p>
+      <ul class="list">
+        <li><strong>SolidWorks Certification</strong><span class="meta">CTTC Bhubaneswar: parametric CAD, assemblies, tolerance-aware design, manufacturing drawings</span></li>
+        <li><strong>Hand Injection Moulding Certification</strong><span class="meta">Polymer moulding, tooling setup, cycle parameter control, defect inspection</span></li>
+        <li><strong>Data Analysis Certificate</strong><span class="meta">Coursera: data cleaning, statistical analysis, quality metrics visualization</span></li>
+      </ul>
+    </div>
+  </section>
+
+  <section id="contact">
+    <div class="wrap">
+      <div class="contact-box">
+        <div>
+          <h2 style="color:#fff">Get in touch</h2>
+          <p style="margin-top:10px">
+            I am open to full-time roles and internships in automotive, EV, aerospace, robotics, and manufacturing engineering.
+            Send me a message and I will reply soon.
+          </p>
+        </div>
+        <ul>
+          <li><span>Email</span><a href="mailto:sumanbhuyan008@gmail.com">sumanbhuyan008@gmail.com</a></li>
+          <li><span>Phone</span><a href="tel:+917518789863">+91 75187 89863</a></li>
+          <li><span>LinkedIn</span><a href="https://linkedin.com/in/suman-bhuyan-127384438" target="_blank" rel="noopener">suman-bhuyan-127384438</a></li>
+          <li><span>GitHub</span><a href="https://github.com/sumanbhuyan-127384438" target="_blank" rel="noopener">sumanbhuyan-127384438</a></li>
+          <li><span>Location</span><span style="color:#fff;width:auto">Bhubaneswar, Odisha, India</span></li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+</main>
+
+<footer>
+  <div class="wrap">
+    <span>© 2026 Suman Bhuyan</span>
+    <a href="#top">Back to top ↑</a>
+  </div>
+</footer>
+
+</body>
+</html>
